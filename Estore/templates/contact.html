@@ -1,0 +1,324 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Ensure footer stays at bottom */
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    main, .content-wrapper {
+        flex: 1;
+    }
+
+    /* Contact Us Section */
+    .contact-us {
+        background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+        padding: 80px 20px;
+        min-height: calc(100vh - 200px);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .contact-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .contact-header h2 {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+        letter-spacing: -1px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .contact-header h2::after {
+        content: '';
+        position: absolute;
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        border-radius: 2px;
+    }
+
+    .contact-header p {
+        color: #6b7280;
+        font-size: 1.125rem;
+        max-width: 600px;
+        margin: 24px auto 0;
+        line-height: 1.7;
+    }
+
+    /* Contact Content Layout */
+    .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .contact-form, .contact-details {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-form:hover, .contact-details:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .contact-form h3, .contact-details h3 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .contact-form h3::after, .contact-details h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        border-radius: 2px;
+    }
+
+    /* Form Styling */
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #374151;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        transition: all 0.3s ease;
+        background: #fafafa;
+    }
+
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: #ec4899;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        color: white;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        width: 100%;
+        box-shadow: 0 4px 20px rgba(236, 72, 153, 0.3);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(236, 72, 153, 0.4);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Form Result Message */
+    .form-result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    /* Contact Details Styling */
+    .contact-details p {
+        margin: 20px 0;
+        font-size: 1.05rem;
+        color: #4b5563;
+        line-height: 1.8;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .contact-details p strong {
+        color: #ec4899;
+        font-weight: 700;
+        min-width: 100px;
+    }
+
+    .contact-details p::before {
+        content: '✦';
+        color: #ec4899;
+        font-size: 1.2rem;
+    }
+
+    /* Map Styling */
+    .map {
+        margin-top: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .map iframe {
+        border-radius: 15px;
+        border: none;
+        display: block;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 968px) {
+        .contact-content {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-header h2 {
+            font-size: 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contact-us {
+            padding: 60px 20px;
+        }
+
+        .contact-header h2 {
+            font-size: 2rem;
+        }
+
+        .contact-form, .contact-details {
+            padding: 30px 25px;
+        }
+
+        .contact-form h3, .contact-details h3 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<!-- Contact Us Section -->
+<section class="contact-us">
+    <div class="container">
+        <!-- Contact Us Title -->
+        <div class="contact-header">
+            <h2>Contact TRIM Fashion</h2>
+            <p>We'd love to hear from you! Get in touch for fashion inquiries, orders, or feedback.</p>
+        </div>
+
+        <div class="contact-content">
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form method="POST" action="{% url 'contact_us' %}" id="contactForm">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                <!-- Success or Error Message -->
+                <div id="formResult" class="form-result" style="display: none;"></div>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="contact-details">
+                <h3>Contact Information</h3>
+                <p><strong>Location:</strong> Eldoret, Kenya</p>
+                <p><strong>Phone:</strong> 0717677588</p>
+                <p><strong>Email:</strong> elikiprop42@gmail.com</p>
+
+                <!-- Embedded Map -->
+                <div class="map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15958.22156869366!2d35.2666211!3d0.5203604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x178101b623e8f469%3A0x8d983c3f7efb1b10!2sEldoret!5e0!3m2!1sen!2ske!4v1696649823940!5m2!1sen!2ske" 
+                        width="100%" 
+                        height="300" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const formData = new FormData(this);
+
+        const response = await fetch("{% url 'contact_us' %}", {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+            },
+            body: formData
+        });
+
+        const result = await response.json();
+        const resultDiv = document.getElementById('formResult');
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = result.message;
+        resultDiv.style.color = result.success ? 'green' : 'red';
+
+        if (result.success) this.reset();
+    });
+</script>
+
+{% endblock %}

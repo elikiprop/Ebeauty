@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Ensure footer stays at bottom */
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    main, .content-wrapper {
+        flex: 1;
+    }
+
+    /* Checkout Page Styles */
+    .checkout-page {
+        padding: 60px 20px 80px;
+        background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+        min-height: calc(100vh - 200px);
+    }
+
+    .checkout-title {
+        text-align: center;
+        font-size: 3rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 50px;
+        letter-spacing: -1px;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .checkout-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border-radius: 2px;
+    }
+
+    .checkout-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .checkout-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .checkout-table thead {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+    }
+
+    .checkout-table thead th {
+        padding: 20px 15px;
+        font-weight: 600;
+        text-align: left;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .checkout-table tbody tr {
+        border-bottom: 1px solid #e5e7eb;
+        transition: background-color 0.2s ease;
+    }
+
+    .checkout-table tbody tr:hover {
+        background-color: #f0fdf4;
+    }
+
+    .checkout-table tbody td {
+        padding: 25px 15px;
+        vertical-align: middle;
+        color: #374151;
+        font-size: 1rem;
+    }
+
+    .total-price {
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        padding: 30px 40px;
+        border-top: 3px solid #10b981;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .total-price p {
+        font-size: 1.75rem;
+        color: #1a1a1a;
+        margin: 0;
+        text-align: right;
+    }
+
+    .total-price strong {
+        font-weight: 700;
+        color: #059669;
+    }
+
+    .payment-buttons {
+        padding: 40px;
+        text-align: center;
+        background: white;
+    }
+
+    .place-order-btn {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 18px 60px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .place-order-btn::before {
+        content: '🔒';
+        margin-right: 10px;
+        font-size: 1.1rem;
+    }
+
+    .place-order-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 30px rgba(16, 185, 129, 0.5);
+    }
+
+    .place-order-btn:active {
+        transform: translateY(-1px);
+    }
+
+    /* Empty Cart State */
+    .empty-cart-message {
+        text-align: center;
+        padding: 80px 20px;
+        color: #6b7280;
+        font-size: 1.25rem;
+        background: white;
+        max-width: 600px;
+        margin: 0 auto;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .checkout-title {
+            font-size: 2rem;
+        }
+
+        .checkout-table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        .checkout-table thead {
+            display: none;
+        }
+
+        .checkout-table tbody tr {
+            display: block;
+            margin-bottom: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .checkout-table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .checkout-table tbody td:last-child {
+            border-bottom: none;
+        }
+
+        .checkout-table tbody td::before {
+            content: attr(data-label);
+            font-weight: 600;
+            color: #10b981;
+        }
+
+        .total-price {
+            padding: 20px;
+        }
+
+        .total-price p {
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .payment-buttons {
+            padding: 30px 20px;
+        }
+
+        .place-order-btn {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="checkout-page">
+    <h1 class="checkout-title">Checkout</h1>
+
+    {% if cart and cart.cart_items.exists %}
+        <div class="checkout-container">
+            <table class="checkout-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart.cart_items.all %}
+                        <tr>
+                            <td data-label="Product">{{ item.product.name }}</td>
+                            <td data-label="Price">Ksh {{ item.product.price }}</td>
+                            <td data-label="Quantity">{{ item.quantity }}</td>
+                            <td data-label="Total">Ksh {{ item.item_total_price }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="total-price">
+                <p><strong>Total Price: </strong>Ksh {{ cart.total_price }}</p>
+            </div>
+
+            <div class="payment-buttons">
+                <a href="{% url 'mpesa_payment' %}" class="place-order-btn">Confirm and Place Order</a>
+            </div>
+        </div>
+    {% else %}
+        <p class="empty-cart-message">Your cart is empty. Please add some items to proceed.</p>
+    {% endif %}
+</div>
+
+{% endblock %}
