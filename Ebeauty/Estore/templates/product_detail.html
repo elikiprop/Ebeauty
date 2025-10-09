@@ -15,7 +15,7 @@
             {% if product.stock > 0 %}
             <a href="{% url 'add_to_cart' product.id %}" class="btn">Add to Cart</a>
             {% else %}
-            <p class="out-of-stock">Out of Stock</p>
+            <p class="out-of-stock">Currently Out of Stock</p>
             {% endif %}
         </div>
     </div>

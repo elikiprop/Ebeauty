@@ -1,12 +1,224 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
+<style>
+    .about-page {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        overflow-x: hidden;
+    }
+
+    .section {
+        padding: 80px 20px;
+        position: relative;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    /* About Section - Hero */
+    .about-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 120px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .about-section h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+        letter-spacing: -1px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .about-section p {
+        font-size: 1.25rem;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Vision & Story Sections */
+    .vision-section {
+        background: #fafafa;
+    }
+
+    .story-section {
+        background: white;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        flex-wrap: wrap;
+    }
+
+    .row.reverse {
+        flex-direction: row-reverse;
+    }
+
+    .col-text, .col-image {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .col-text h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 24px;
+        letter-spacing: -0.5px;
+    }
+
+    .col-text p {
+        font-size: 1.125rem;
+        line-height: 1.8;
+        color: #4a5568;
+    }
+
+    .col-image {
+        position: relative;
+    }
+
+    .col-image img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .col-image img:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+    }
+
+    /* Statistics Section */
+    .stats-section {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        color: white;
+        padding: 100px 20px;
+    }
+
+    .stats-section h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 60px;
+        letter-spacing: -0.5px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .stat-item {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 40px 30px;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-item:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .stat-item h3 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-item p {
+        font-size: 1.125rem;
+        opacity: 0.95;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .about-section h1 {
+            font-size: 2.5rem;
+        }
+
+        .about-section p {
+            font-size: 1.125rem;
+        }
+
+        .col-text h2 {
+            font-size: 2rem;
+        }
+
+        .row {
+            gap: 40px;
+        }
+
+        .row.reverse {
+            flex-direction: column;
+        }
+
+        .col-image img {
+            height: 350px;
+        }
+
+        .stats-section h2 {
+            font-size: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+        }
+
+        .section {
+            padding: 60px 20px;
+        }
+    }
+</style>
+
 <section class="about-page">
     <!-- About Us Section -->
     <div class="section about-section">
         <div class="container text-center">
-            <h1>About Us</h1>
-            <p>Welcome to Ebeauty – Your one-stop online destination for the best beauty and cosmetic products!</p>
+            <h1>About TRIM Fashion</h1>
+            <p>Welcome to TRIM Fashion – your ultimate destination for trendy, high-quality clothing that defines your style and confidence.</p>
         </div>
     </div>
 
@@ -16,10 +228,10 @@
             <div class="row">
                 <div class="col-text">
                     <h2>Our Vision</h2>
-                    <p>Our mission is to empower every individual to feel confident and radiant with high-quality beauty essentials.</p>
+                    <p>At TRIM Fashion, our vision is to inspire confidence and individuality through timeless and affordable fashion that brings out the best in everyone.</p>
                 </div>
                 <div class="col-image">
-                    <img src="https://images.pexels.com/photos/7797742/pexels-photo-7797742.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vision Image">
+                    <img src="{% static 'images/product 5.jpg' %}" alt="Product 5 - TRIM Fashion Vision">
                 </div>
             </div>
         </div>
@@ -31,10 +243,10 @@
             <div class="row reverse">
                 <div class="col-text">
                     <h2>Our Story</h2>
-                    <p>Founded by beauty enthusiasts, Ebeauty started as a dream to provide inclusive beauty products. Today, we serve thousands of customers, helping them feel confident and beautiful every day.</p>
+                    <p>Founded with passion for creativity and design, TRIM Fashion began as a small idea to redefine how people express themselves through clothing. From casual wear to elegant outfits, we bring fashion that fits every mood and moment.</p>
                 </div>
                 <div class="col-image">
-                    <img src="https://images.pexels.com/photos/3736520/pexels-photo-3736520.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Story Image">
+                    <img src="{% static 'images/product 6.jpg' %}" alt="Product 6 - TRIM Fashion Story">
                 </div>
             </div>
         </div>
@@ -43,144 +255,22 @@
     <!-- Statistics Section -->
     <div class="section stats-section">
         <div class="container text-center">
-            <h2>Ebeauty by the Numbers</h2>
+            <h2>TRIM Fashion by the Numbers</h2>
             <div class="stats">
                 <div class="stat-item">
-                    <h3>10+</h3>
-                    <p>Years in Business</p>
+                    <h3>1+</h3>
+                    <p>Years of Style</p>
                 </div>
                 <div class="stat-item">
-                    <h3>500+</h3>
-                    <p>Beauty Products</p>
+                    <h3>78+</h3>
+                    <p>Fashion Products</p>
                 </div>
                 <div class="stat-item">
-                    <h3>50K+</h3>
-                    <p>Happy Customers</p>
+                    <h3>1K+</h3>
+                    <p>Happy Clients</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
-
-<style>
-/* General Section Styling */
-.about-page .section {
-    padding: 50px 20px;
-    background-color: #f9f9f9;
-}
-
-.about-page .container {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* Text Centering */
-.text-center {
-    text-align: center;
-}
-
-.about-section h1 {
-    font-size: 2.5rem;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-.about-section p {
-    font-size: 1.1rem;
-    color: #555;
-    margin-bottom: 20px;
-}
-
-/* Vision & Story Section Styling */
-.vision-section, .story-section {
-    background-color: #fff;
-}
-
-.row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.row.reverse {
-    flex-direction: row-reverse;
-}
-
-.col-text, .col-image {
-    flex: 1;
-    min-width: 300px;
-    margin: 10px;
-}
-
-.col-text h2 {
-    font-size: 1.8rem;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-.col-text p {
-    font-size: 1rem;
-    color: #555;
-    line-height: 1.6;
-}
-
-.col-image img {
-    width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Statistics Section */
-.stats-section {
-    background-color: #f3f4f6;
-    padding: 40px 20px;
-}
-
-.stats-section h2 {
-    font-size: 2rem;
-    color: #333;
-    margin-bottom: 30px;
-}
-
-.stats {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-}
-
-.stat-item {
-    text-align: center;
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    min-width: 150px;
-}
-
-.stat-item h3 {
-    font-size: 2rem;
-    color: #be47a4;
-    margin-bottom: 5px;
-}
-
-.stat-item p {
-    font-size: 1rem;
-    color: #555;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .row {
-        flex-direction: column;
-    }
-
-    .stats {
-        flex-direction: column;
-        gap: 20px;
-    }
-}
-</style>
 {% endblock %}

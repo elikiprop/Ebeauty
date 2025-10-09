@@ -1,25 +1,96 @@
 {% extends 'base.html' %}
-
 {% block content %}
 <div class="payment-container">
     <h1 class="payment-title">MPesa Payment & Order Details</h1>
 
-    <!-- Step 1: Order Delivery Form -->
     <section class="order-delivery-section">
         <h2 class="section-title">Order Delivery Details</h2>
+
         <form method="POST" action="{% url 'mpesa_payment' %}" class="order-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <p class="form-instructions">Provide delivery details to proceed with the payment.</p>
-            <button type="submit" class="form-btn proceed-btn">Proceed to Payment</button>
+
+            <!-- Hidden fields for coordinates -->
+            <input type="hidden" id="id_latitude" name="latitude">
+            <input type="hidden" id="id_longitude" name="longitude">
+
+            <p class="form-instructions">
+                Provide delivery details to proceed with the payment.
+            </p>
+            <p id="fee-display" style="font-weight:bold; color:#009933;"></p>
+
+            <button type="submit" class="form-btn proceed-btn">
+                Proceed to Payment
+            </button>
         </form>
     </section>
 
-    <!-- Success/Error Message -->
     {% if result %}
-        <div class="result-message">
-            <p>{{ result }}</p>
-        </div>
+    <div class="result-message">
+        <p>{{ result }}</p>
+    </div>
     {% endif %}
 </div>
+
+<!-- ✅ Google Places API (make sure key is valid) -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+
+<script>
+  // Seller coordinates (example: Mombasa)
+  const SELLER_LAT = -4.0435;
+  const SELLER_LNG = 39.6682;
+
+  function initAutocomplete() {
+    const input = document.getElementById("id_delivery_location");
+    if (!input) return;
+
+    // Prevent multiple initializations
+    if (input.dataset.autocompleteInit) return;
+    input.dataset.autocompleteInit = true;
+
+    const autocomplete = new google.maps.places.Autocomplete(input, {
+      componentRestrictions: { country: "ke" },
+      fields: ["geometry", "formatted_address"]
+    });
+
+    autocomplete.addListener("place_changed", function () {
+      const place = autocomplete.getPlace();
+      if (!place.geometry) return;
+
+      const lat = place.geometry.location.lat();
+      const lng = place.geometry.location.lng();
+
+      // Set hidden inputs
+      document.getElementById("id_latitude").value = lat;
+      document.getElementById("id_longitude").value = lng;
+
+      // Calculate distance and fee
+      const distance = getDistanceFromLatLonInKm(SELLER_LAT, SELLER_LNG, lat, lng);
+      const feePerKm = 3; // KES 50 per km
+      const deliveryFee = (distance * feePerKm).toFixed(2);
+
+      document.getElementById("fee-display").innerText =
+        `Estimated Delivery Fee: KES ${deliveryFee}`;
+    });
+  }
+
+  // Haversine distance formula
+  function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
+    const R = 6371; // Earth's radius (km)
+    const dLat = deg2rad(lat2 - lat1);
+    const dLon = deg2rad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
+      Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function deg2rad(deg) {
+    return deg * (Math.PI / 180);
+  }
+
+  // Initialize autocomplete once page is fully loaded
+  window.addEventListener("load", () => setTimeout(initAutocomplete, 50000));
+</script>
 {% endblock %}
